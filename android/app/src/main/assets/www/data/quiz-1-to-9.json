@@ -1,0 +1,215 @@
+{
+  "title": "Latihan Soal (1–9)",
+  "subtitle": "Uji pemahaman materi Operasi Aljabar Kelas VII SMP",
+  "sourceDeck": "Salinan dari Blue and Green Illustrative Exploring Biodiversity Presentation.pptx",
+  "questions": [
+    {
+      "id": 1,
+      "number": 1,
+      "slideRef": "slide17",
+      "topic": "Pemodelan Aljabar & Aritmetika",
+      "illustration": "./assets/illustrations/fruit-basket.png",
+      "questionText": "Bu Santi memiliki kebun mangga dan apel. Dua hari lalu, ia memetik mangga dan apelnya. Ia memetik sebanyak 2 keranjang mangga dan sekeranjang apel. Buah-buahan tersebut akan dijual ke pasar. Diketahui jumlah apel sama dengan 3 kali jumlah mangga dalam satu keranjang dan jumlah seluruh mangga adalah 60. Jika harga 5 apel ialah 20.000 dan harga 2 mangga ialah 15.000 maka berapakah uang yang akan diterima oleh Bu Santi?",
+      "expression": null,
+      "slideNote": "[perlu cek slide asli: pada teks slide 17 tertulis 'dalam satu ranjang' yang dimaksud adalah 'dalam satu keranjang']",
+      "options": [
+        { "id": "A", "text": "1.000.000" },
+        { "id": "B", "text": "350.000" },
+        { "id": "C", "text": "212.000" },
+        { "id": "D", "text": "810.000" }
+      ],
+      "correctOption": "D",
+      "explanationSteps": [
+        "Misalkan 1 keranjang mangga = m. Karena 2 keranjang mangga = 60, maka 2m = 60 → m = 30 buah mangga per keranjang.",
+        "Jumlah apel = 3 × jumlah mangga dalam 1 keranjang = 3 × 30 = 90 buah apel.",
+        "Harga 1 apel = 20.000 ÷ 5 = 4.000 → Uang dari 90 apel = 90 × 4.000 = 360.000.",
+        "Harga 1 mangga = 15.000 ÷ 2 = 7.500 → Uang dari 60 mangga = 60 × 7.500 = 450.000.",
+        "Total uang yang diterima Bu Santi = 360.000 + 450.000 = 810.000 (Jawaban D)."
+      ]
+    },
+    {
+      "id": 2,
+      "number": 2,
+      "slideRef": "slide18",
+      "topic": "Operasi Penjumlahan Aljabar",
+      "illustration": "./assets/illustrations/corn-sack.png",
+      "questionText": "Seorang petani sedang memanen padi dan jagung di ladang miliknya, pada hari pertama ia berhasil memanen 2 karung padi dan 1 karung jagung. Pada hari kedua ia berhasil memanen 1 karung padi dan 3 karung jagung. Jika diketahui hasil panen padi dalam 2 hari = 75 kg dan hasil panen jagung dalam 2 hari = 60 kg, berapa berat satu karung padi dan 1 karung jagung? Selesaikan menggunakan operasi penjumlahan aljabar!",
+      "expression": "(2p + j) + (p + 3j) = 3p + 4j",
+      "slideNote": null,
+      "options": [
+        { "id": "A", "text": "20 kg dan 25 kg" },
+        { "id": "B", "text": "20 kg dan 15 kg" },
+        { "id": "C", "text": "25 kg dan 15 kg" },
+        { "id": "D", "text": "25 kg dan 20 kg" }
+      ],
+      "correctOption": "C",
+      "explanationSteps": [
+        "Misalkan berat 1 karung padi = p dan berat 1 karung jagung = j.",
+        "Hari ke-1: 2p + j. Hari ke-2: p + 3j.",
+        "Jumlahkan suku sejenis: (2p + p) + (j + 3j) = 3p + 4j.",
+        "Total padi 2 hari: 3p = 75 kg → p = 75 ÷ 3 = 25 kg.",
+        "Total jagung 2 hari: 4j = 60 kg → j = 60 ÷ 4 = 15 kg.",
+        "Jadi berat 1 karung padi = 25 kg dan 1 karung jagung = 15 kg (Jawaban C)."
+      ]
+    },
+    {
+      "id": 3,
+      "number": 3,
+      "slideRef": "slide19",
+      "topic": "Operasi Pembagian Aljabar",
+      "illustration": "./assets/illustrations/bee.gif",
+      "questionText": "Seorang petani membagi (15x²y + 20xy²) kilogram pupuk ke dalam 5xy kantong. Tentukan berat pupuk di setiap kantong!",
+      "expression": "(15x²y + 20xy²) ÷ 5xy",
+      "slideNote": "[perlu cek slide asli: pada slide 19 bentuk aljabar 15x²y + 20xy², 5xy, dan opsi A-D disimpan sebagai objek gambar/equation; sudah diverifikasi langsung dari tampilan gambar slide 19.png]",
+      "options": [
+        { "id": "A", "text": "3x + 4y" },
+        { "id": "B", "text": "3x² + 4xy" },
+        { "id": "C", "text": "3x + 4xy" },
+        { "id": "D", "text": "6x + 4xy" }
+      ],
+      "correctOption": "A",
+      "explanationSteps": [
+        "Bagi setiap suku pada pembilang dengan 5xy: (15x²y ÷ 5xy) + (20xy² ÷ 5xy).",
+        "Suku ke-1: (15 ÷ 5) · x^(2-1) · y^(1-1) = 3x.",
+        "Suku ke-2: (20 ÷ 5) · x^(1-1) · y^(2-1) = 4y.",
+        "Hasil pembagian adalah 3x + 4y (Jawaban A)."
+      ]
+    },
+    {
+      "id": 4,
+      "number": 4,
+      "slideRef": "slide20",
+      "topic": "Operasi Pengurangan Aljabar",
+      "illustration": "./assets/illustrations/bear.png",
+      "questionText": "Jumlah sarang lebah di sebuah hutan sebanyak (2y + 5) buah. Setelah populasi beruang meningkat, banyak sarang lebah yang dirusak oleh beruang untuk diambil madunya. Akibatnya sarang lebah di hutan hanya tersisa (y - 10) buah. Berapa kira-kira sarang lebah yang dirusak oleh beruang?",
+      "expression": "(2y + 5) - (y - 10)",
+      "slideNote": "[perlu cek slide asli: pada slide 20 terdapat salah ketik 'di Ambi' dan 'Berapa berapa']",
+      "options": [
+        { "id": "A", "text": "y + 15" },
+        { "id": "B", "text": "y4" },
+        { "id": "C", "text": "2 + y" },
+        { "id": "D", "text": "y2" }
+      ],
+      "correctOption": "A",
+      "explanationSteps": [
+        "Sarang rusak = Jumlah awal − Sisa sarang = (2y + 5) - (y - 10).",
+        "Buka tanda kurung (tanda minus mengalikan setiap suku di belakangnya): 2y + 5 - y + 10.",
+        "Kelompokkan suku sejenis: (2y - y) + (5 + 10) = y + 15.",
+        "Jadi banyak sarang lebah yang dirusak adalah y + 15 (Jawaban A)."
+      ]
+    },
+    {
+      "id": 5,
+      "number": 5,
+      "slideRef": "slide21",
+      "topic": "Unsur Aljabar",
+      "illustration": "./assets/illustrations/swan.png",
+      "questionText": "Disajikan bentuk aljabar seperti di bawah ini. Dari bentuk tersebut, tentukan variabel, konstanta, koefisien, dan banyaknya suku.",
+      "expression": "2x - 6y + 3z + 7",
+      "slideNote": null,
+      "options": [
+        { "id": "A", "text": "Variabel: 7 | Konstanta: 2, -6, 3 | Koefisien: x, y, z | Banyaknya suku: 3" },
+        { "id": "B", "text": "Variabel: 2, -6, 3 | Konstanta: 7 | Koefisien: x, y, z | Banyaknya suku: 4" },
+        { "id": "C", "text": "Variabel: x, y, z | Konstanta: 7 | Koefisien: 2, -6, 3 | Banyaknya suku: 4" },
+        { "id": "D", "text": "Variabel: x, y, z | Konstanta: 7 | Koefisien: 2, -6, 3 | Banyaknya suku: 3" }
+      ],
+      "correctOption": "C",
+      "explanationSteps": [
+        "Bentuk aljabar: 2x - 6y + 3z + 7.",
+        "Variabel (huruf pengganti bilangan): x, y, z.",
+        "Koefisien (angka pengiring variabel beserta tandanya): 2, -6, 3.",
+        "Konstanta (bilangan yang berdiri sendiri tanpa variabel): 7.",
+        "Banyaknya suku: ada 4 suku, yaitu 2x, -6y, 3z, dan 7 (Jawaban C)."
+      ]
+    },
+    {
+      "id": 6,
+      "number": 6,
+      "slideRef": "slide22",
+      "topic": "Operasi Penjumlahan & Pengurangan",
+      "illustration": "./assets/illustrations/deer.gif",
+      "questionText": "Selesaikan persamaan bentuk aljabar berikut:",
+      "expression": "2x + 3y + (x - y) = ...",
+      "slideNote": null,
+      "options": [
+        { "id": "A", "text": "3x + 4y" },
+        { "id": "B", "text": "x + 2y" },
+        { "id": "C", "text": "3x + 2y" },
+        { "id": "D", "text": "x + 4y" }
+      ],
+      "correctOption": "C",
+      "explanationSteps": [
+        "Buka tanda kurung: 2x + 3y + x - y.",
+        "Kelompokkan suku sejenis: (2x + x) + (3y - y).",
+        "Hitung masing-masing: 3x + 2y (Jawaban C)."
+      ]
+    },
+    {
+      "id": 7,
+      "number": 7,
+      "slideRef": "slide23",
+      "topic": "Operasi Perkalian Aljabar",
+      "illustration": "./assets/illustrations/banana-tree.png",
+      "questionText": "Bu Santi memiliki 3 pohon pisang. Ketiga pohon pisang tersebut telah berbuah dengan lebat. Setiap pohon hanya berbuah satu tandan pisang. Jika satu tandan pisang berisi 3y + 5 pisang. Berapakah jumlah semua pisang milik Bu Santi?",
+      "expression": "3 × (3y + 5)",
+      "slideNote": "[perlu cek slide asli: pada slide 23 label opsi keempat tertulis 'A. (9y - 10) pisang' (duplikat huruf A), pada aplikasi dirapikan menjadi opsi D]",
+      "options": [
+        { "id": "A", "text": "(9y + 15) pisang" },
+        { "id": "B", "text": "(3y + 15) pisang" },
+        { "id": "C", "text": "(6y - 5) pisang" },
+        { "id": "D", "text": "(9y - 10) pisang" }
+      ],
+      "correctOption": "A",
+      "explanationSteps": [
+        "Ada 3 tandan pisang, masing-masing berisi (3y + 5) pisang.",
+        "Gunakan sifat distributif perkalian: 3 × (3y + 5) = (3 × 3y) + (3 × 5).",
+        "Hasilnya adalah 9y + 15 pisang (Jawaban A)."
+      ]
+    },
+    {
+      "id": 8,
+      "number": 8,
+      "slideRef": "slide24",
+      "topic": "Substitusi Nilai & Selisih",
+      "illustration": "./assets/illustrations/apple-bucket.png",
+      "questionText": "Diketahui jumlah buah anggur dalam keranjang A adalah 2x buah dan jumlah buah anggur pada keranjang B adalah (2x - 4) buah. Misalkan x = 5. Jika 4 buah anggur di keranjang B dipindahkan ke keranjang A, berapa selisih buah di kedua keranjang tersebut?",
+      "expression": "Keranjang A = 2x | Keranjang B = 2x - 4 | x = 5",
+      "slideNote": "[perlu cek slide asli: pada slide 24 tertulis '2X' huruf kapital dan 'buh anggur']",
+      "options": [
+        { "id": "A", "text": "12 buah" },
+        { "id": "B", "text": "15 buah" },
+        { "id": "C", "text": "5 buah" },
+        { "id": "D", "text": "10 buah" }
+      ],
+      "correctOption": "A",
+      "explanationSteps": [
+        "Substitusi x = 5 ke jumlah awal masing-masing keranjang:",
+        "Keranjang A awal = 2(5) = 10 buah. Keranjang B awal = 2(5) - 4 = 6 buah.",
+        "Pindahkan 4 buah dari B ke A: Keranjang A = 10 + 4 = 14 buah; Keranjang B = 6 - 4 = 2 buah.",
+        "Selisih buah di kedua keranjang = 14 - 2 = 12 buah (Jawaban A)."
+      ]
+    },
+    {
+      "id": 9,
+      "number": 9,
+      "slideRef": "slide25",
+      "topic": "Operasi Pembagian Aljabar",
+      "illustration": "./assets/illustrations/sun.gif",
+      "questionText": "Disajikan bentuk aljabar seperti di bawah ini. Dari bentuk tersebut, tentukan hasil pembagiannya!",
+      "expression": "20a²b ÷ 5ab",
+      "slideNote": "[perlu cek slide asli: pada slide 25 pecahan (20a²b)/(5ab) dan opsi A-D disimpan sebagai gambar/equation; sudah diverifikasi langsung dari tampilan gambar slide 25.png]",
+      "options": [
+        { "id": "A", "text": "4a" },
+        { "id": "B", "text": "4ab" },
+        { "id": "C", "text": "4a²" },
+        { "id": "D", "text": "5a" }
+      ],
+      "correctOption": "A",
+      "explanationSteps": [
+        "Bagi koefisien terlebih dahulu: 20 ÷ 5 = 4.",
+        "Kurangi pangkat variabel yang sama: a^(2-1) = a¹ = a, dan b^(1-1) = b⁰ = 1.",
+        "Jadi (20a²b) ÷ (5ab) = 4a (Jawaban A)."
+      ]
+    }
+  ]
+}
