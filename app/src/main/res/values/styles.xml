@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Operal" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/operal_sky</item>
+        <item name="colorPrimaryDark">@color/operal_sky_dark</item>
+        <item name="colorAccent">@color/operal_sun</item>
+        <item name="android:statusBarColor">@color/operal_sky_dark</item>
+        <item name="android:windowBackground">@color/operal_sky</item>
+    </style>
+</resources>

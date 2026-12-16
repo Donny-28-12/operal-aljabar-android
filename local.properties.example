@@ -1,0 +1,3 @@
+## Salin file ini menjadi local.properties dan sesuaikan lokasi Android SDK Anda.
+## Di Windows biasanya:
+# sdk.dir=C\:\\Users\\NAMA_USER\\AppData\\Local\\Android\\Sdk
