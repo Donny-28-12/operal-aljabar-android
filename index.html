@@ -54,13 +54,18 @@
   <script src="./data/fallback-data.js"></script>
   <script src="./app.js"></script>
 
-  <!-- Tombol & Modal Profil Pengembang (Paling Simpel) -->
+<!-- Tombol & Modal Petunjuk Penggunaan + Profil Pengembang -->
 <style>
-  #btn-dev-profile {
+  .floating-helper-group {
     position: fixed;
     left: 14px;
-    bottom: 14px;
+    bottom: 68px;
     z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .helper-float-btn {
     padding: 8px 14px;
     border: 1px solid rgba(0, 0, 0, 0.12);
     border-radius: 999px;
@@ -71,8 +76,9 @@
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: left;
   }
-  #dev-modal-overlay {
+  .info-modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
@@ -82,33 +88,40 @@
     justify-content: center;
     padding: 16px;
   }
-  #dev-modal-overlay.open {
+  .info-modal-overlay.open {
     display: flex;
   }
-  .dev-modal-card {
+  .info-modal-card {
     background: #ffffff;
     color: #1f2937;
     width: 100%;
-    max-width: 340px;
+    max-width: 360px;
     border-radius: 16px;
     padding: 20px;
-    text-align: center;
     font-family: system-ui, sans-serif;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
   }
-  .dev-modal-card h2 {
-    margin: 0 0 6px;
+  .info-modal-card h2 {
+    margin: 0 0 10px;
     font-size: 18px;
     color: #0284c7;
+    text-align: center;
   }
-  .dev-modal-card p {
-    margin: 4px 0;
+  .info-modal-card p {
+    margin: 6px 0;
     font-size: 14px;
     line-height: 1.5;
   }
-  .dev-modal-close {
-    margin-top: 14px;
-    padding: 8px 20px;
+  .info-modal-card ol {
+    margin: 6px 0 12px;
+    padding-left: 20px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .info-modal-close {
+    display: block;
+    margin: 12px auto 0;
+    padding: 8px 22px;
     border: none;
     border-radius: 999px;
     background: #0284c7;
@@ -118,35 +131,59 @@
   }
 </style>
 
-<button id="btn-dev-profile" type="button">👤 Profil Pengembang</button>
+<div class="floating-helper-group">
+  <button id="btn-guide-open" class="helper-float-btn" type="button">📖 Petunjuk Penggunaan</button>
+  <button id="btn-dev-open" class="helper-float-btn" type="button">👤 Profil Pengembang</button>
+</div>
 
-<div id="dev-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title">
-  <div class="dev-modal-card">
+<!-- Modal Petunjuk Penggunaan -->
+<div id="guide-modal-overlay" class="info-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+  <div class="info-modal-card">
+    <h2 id="guide-modal-title">Petunjuk Penggunaan</h2>
+    <ol>
+      <li>Tekan <strong>Mulai Belajar</strong> atau <strong>Lanjutkan Belajar</strong> untuk mempelajari materi Operasi Aljabar secara berurutan.</li>
+      <li>Gunakan fitur interaktif (seperti <em>Tap-to-Inspect</em> dan langkah penyelesaian bertahap) untuk memahami unsur dan proses hitung.</li>
+      <li>Buka <strong>Daftar Isi &amp; Progres</strong> untuk memilih topik tertentu atau memantau progres belajar.</li>
+      <li>Pilih <strong>Latihan Soal (1–9)</strong> untuk berlatih mengerjakan soal, melihat pembahasan, dan cek rekap skor.</li>
+      <li>Gunakan tombol suara untuk menyalakan/mematikan efek klik dan backsound (otomatis jeda saat aplikasi di latar belakang).</li>
+    </ol>
+    <button id="btn-guide-close" class="info-modal-close" type="button">Mengerti</button>
+  </div>
+</div>
+
+<!-- Modal Profil Pengembang -->
+<div id="dev-modal-overlay" class="info-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title">
+  <div class="info-modal-card" style="text-align: center;">
     <h2 id="dev-modal-title">Profil Pengembang</h2>
     <p><strong>Anggota Kelompok:</strong></p>
-    <ol style="text-align: left; display: inline-block; margin: 4px 0 10px; padding-left: 20px; font-size: 14px; line-height: 1.6;">
+    <ol style="text-align: left; display: inline-block; margin: 4px 0 10px;">
       <li>Mohamad Nur Romadoni (23204065)</li>
       <li>Khoirotul Istiqomah (23204070)</li>
       <li>Eka Purnama Sari (23204054)</li>
     </ol>
     <p><strong>Program Studi:</strong><br>Tadris Matematika</p>
     <p><strong>Aplikasi:</strong><br>OPERAL (Operasi Aljabar Kelas VII SMP)</p>
-    <button id="btn-dev-close" class="dev-modal-close" type="button">Tutup</button>
+    <button id="btn-dev-close" class="info-modal-close" type="button">Tutup</button>
   </div>
 </div>
 
 <script>
   (() => {
-    const openBtn = document.getElementById('btn-dev-profile');
-    const overlay = document.getElementById('dev-modal-overlay');
-    const closeBtn = document.getElementById('btn-dev-close');
-    if (!openBtn || !overlay || !closeBtn) return;
+    const setupModal = (openId, overlayId, closeId) => {
+      const openBtn = document.getElementById(openId);
+      const overlay = document.getElementById(overlayId);
+      const closeBtn = document.getElementById(closeId);
+      if (!openBtn || !overlay || !closeBtn) return;
 
-    openBtn.addEventListener('click', () => overlay.classList.add('open'));
-    closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) overlay.classList.remove('open');
-    });
+      openBtn.addEventListener('click', () => overlay.classList.add('open'));
+      closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('open');
+      });
+    };
+
+    setupModal('btn-guide-open', 'guide-modal-overlay', 'btn-guide-close');
+    setupModal('btn-dev-open', 'dev-modal-overlay', 'btn-dev-close');
   })();
 </script>
   
