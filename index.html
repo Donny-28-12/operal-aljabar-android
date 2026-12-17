@@ -33,7 +33,7 @@
         <span id="topbar-title" class="topbar-title">OPERAL</span>
       </div>
       <div class="topbar-right">
-        <button id="btn-sound-top" class="icon-btn sound-toggle" type="button" aria-label="Toggle suara klik" title="Suara Efek Klik">
+        <button id="btn-sound-top" class="icon-btn sound-toggle" type="button" aria-label="Toggle suara klik dan backsound" title="Suara Efek Klik & Backsound">
           <span class="sound-icon" aria-hidden="true">🔊</span>
         </button>
       </div>
@@ -47,9 +47,85 @@
     </main>
   </div>
 
+  <!-- Backsound Audio -->
+  <audio id="operal-backsound" src="./assets/audio/backsound.mp3" loop preload="none"></audio>
+
   <!-- Fallback data for direct file:// opening without a local HTTP server -->
   <script src="./data/fallback-data.js"></script>
   <script src="./app.js"></script>
 
+  <script>
+    (() => {
+      const btnSound = document.getElementById('btn-sound-top');
+      const bgm = document.getElementById('operal-backsound');
+      if (!btnSound || !bgm) return;
+
+      const STORAGE_KEY = 'operal_bgm_muted';
+      let isMuted = localStorage.getItem(STORAGE_KEY) === '1';
+
+      function syncIcon() {
+        const icon = btnSound.querySelector('.sound-icon');
+        if (icon) {
+          icon.textContent = isMuted ? '🔇' : '🔊';
+        }
+      }
+
+      async function playBgm() {
+        if (isMuted) return;
+        try {
+          await bgm.play();
+        } catch (_) {
+          // Diblokir browser/WebView sebelum ada interaksi pengguna
+        }
+      }
+
+      function pauseBgm() {
+        bgm.pause();
+      }
+
+      syncIcon();
+
+      // Mulai memutar backsound saat interaksi sentuh/klik pertama jika tidak di-mute
+      const onFirstInteract = () => {
+        if (!isMuted && bgm.paused) {
+          playBgm();
+        }
+      };
+      document.addEventListener('pointerdown', onFirstInteract, { once: true, passive: true });
+      document.addEventListener('keydown', onFirstInteract, { once: true });
+
+      // Ikut toggle saat #btn-sound-top ditekan
+      btnSound.addEventListener('click', () => {
+        setTimeout(() => {
+          const iconText = btnSound.querySelector('.sound-icon')?.textContent?.trim();
+          if (iconText === '🔇') {
+            isMuted = true;
+          } else if (iconText === '🔊') {
+            isMuted = false;
+          } else {
+            isMuted = !isMuted;
+          }
+
+          localStorage.setItem(STORAGE_KEY, isMuted ? '1' : '0');
+          syncIcon();
+
+          if (isMuted) {
+            pauseBgm();
+          } else {
+            playBgm();
+          }
+        }, 0);
+      });
+
+      // Jeda otomatis saat halaman/aplikasi tidak aktif
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          pauseBgm();
+        } else if (!isMuted) {
+          playBgm();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
