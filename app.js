@@ -311,7 +311,7 @@
             </button>
           </div>
 
-          <span class="badge badge-green">Multimedia Interaktif • Potret &amp; Lanskap</span>
+          <span class="badge badge-green">Multimedia Interaktif</span>
           <h1 class="home-title">OPERAL</h1>
           <p class="home-subtitle">(Operasi Aljabar Kelas VII SMP)</p>
 
