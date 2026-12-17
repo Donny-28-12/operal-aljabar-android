@@ -54,107 +54,183 @@
   <script src="./data/fallback-data.js"></script>
   <script src="./app.js"></script>
 
-<!-- Tombol & Modal Petunjuk Penggunaan + Profil Pengembang -->
+<!-- Opsi 2: Handle Samping + Drawer Geser Buka/Tutup -->
 <style>
-  .floating-helper-group {
+  #side-drawer-handle {
     position: fixed;
-    left: 14px;
-    bottom: 68px;
+    left: 0;
+    top: 42%;
+    transform: translateY(-50%);
     z-index: 900;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .helper-float-btn {
-    padding: 8px 14px;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    border-radius: 999px;
-    background: #ffffff;
-    color: #1f2937;
-    font-family: system-ui, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
+    width: 24px;
+    height: 76px;
+    border: 1px solid rgba(2, 132, 199, 0.35);
+    border-left: none;
+    border-radius: 0 14px 14px 0;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0284c7;
+    box-shadow: 2px 4px 14px rgba(0, 0, 0, 0.14);
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.78;
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    touch-action: none;
   }
-  .info-modal-overlay {
+  #side-drawer-handle:hover,
+  #side-drawer-handle:active {
+    opacity: 1;
+    background: #ffffff;
+  }
+
+  #info-drawer-backdrop {
     display: none;
     position: fixed;
     inset: 0;
+    z-index: 9998;
+    background: rgba(0, 0, 0, 0.42);
+  }
+  #info-drawer-backdrop.open {
+    display: block;
+  }
+
+  #info-drawer-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.45);
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .info-modal-overlay.open {
-    display: flex;
-  }
-  .info-modal-card {
+    width: min(84vw, 340px);
     background: #ffffff;
     color: #1f2937;
-    width: 100%;
-    max-width: 360px;
-    border-radius: 16px;
-    padding: 20px;
     font-family: system-ui, sans-serif;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.25);
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 18px 20px;
+    overflow-y: auto;
+    touch-action: pan-y;
   }
-  .info-modal-card h2 {
-    margin: 0 0 10px;
-    font-size: 18px;
-    color: #0284c7;
-    text-align: center;
+  #info-drawer-panel.open {
+    transform: translateX(0);
   }
-  .info-modal-card p {
-    margin: 6px 0;
-    font-size: 14px;
-    line-height: 1.5;
+
+  .drawer-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
   }
-  .info-modal-card ol {
-    margin: 6px 0 12px;
-    padding-left: 20px;
-    font-size: 13.5px;
-    line-height: 1.6;
-  }
-  .info-modal-close {
-    display: block;
-    margin: 12px auto 0;
-    padding: 8px 22px;
-    border: none;
+  .drawer-swipe-pill {
+    width: 38px;
+    height: 4px;
     border-radius: 999px;
-    background: #0284c7;
-    color: #ffffff;
+    background: #cbd5e1;
+    margin: 0 auto 12px;
+  }
+  .drawer-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0284c7;
+  }
+  .drawer-close-btn {
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
   }
+
+  .drawer-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .drawer-tab-btn {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .drawer-tab-btn.active {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+
+  .drawer-section {
+    display: none;
+    font-size: 13.5px;
+    line-height: 1.58;
+  }
+  .drawer-section.active {
+    display: block;
+  }
+  .drawer-section ol {
+    margin: 6px 0 12px;
+    padding-left: 18px;
+  }
+  .drawer-section p {
+    margin: 6px 0;
+  }
+  .drawer-hint {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 12px;
+    color: #64748b;
+    text-align: center;
+  }
 </style>
 
-<div class="floating-helper-group">
-  <button id="btn-guide-open" class="helper-float-btn" type="button">📖 Petunjuk Penggunaan</button>
-  <button id="btn-dev-open" class="helper-float-btn" type="button">👤 Profil Pengembang</button>
-</div>
+<!-- Handle tipis di tepi kiri layar -->
+<button id="side-drawer-handle" type="button" aria-label="Buka Petunjuk dan Profil" title="Geser ke kanan atau ketuk">
+  ›
+</button>
 
-<!-- Modal Petunjuk Penggunaan -->
-<div id="guide-modal-overlay" class="info-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
-  <div class="info-modal-card">
-    <h2 id="guide-modal-title">Petunjuk Penggunaan</h2>
+<!-- Latar belakang gelap saat drawer terbuka -->
+<div id="info-drawer-backdrop"></div>
+
+<!-- Panel laci geser -->
+<aside id="info-drawer-panel" role="dialog" aria-modal="true" aria-label="Petunjuk Penggunaan dan Profil Pengembang">
+  <div class="drawer-swipe-pill" title="Geser ke kiri atau ke bawah untuk menutup"></div>
+  <div class="drawer-top-bar">
+    <h2 id="drawer-active-title" class="drawer-title">Petunjuk Penggunaan</h2>
+    <button id="btn-drawer-close" class="drawer-close-btn" type="button">Tutup</button>
+  </div>
+
+  <div class="drawer-tabs">
+    <button id="tab-guide" class="drawer-tab-btn active" type="button">📖 Petunjuk</button>
+    <button id="tab-dev" class="drawer-tab-btn" type="button">👤 Pengembang</button>
+  </div>
+
+<!-- Isi Petunjuk Penggunaan -->
+  <div id="section-guide" class="drawer-section active">
     <ol>
       <li>Tekan <strong>Mulai Belajar</strong> atau <strong>Lanjutkan Belajar</strong> untuk mempelajari materi Operasi Aljabar secara berurutan.</li>
       <li>Gunakan fitur interaktif (seperti <em>Tap-to-Inspect</em> dan langkah penyelesaian bertahap) untuk memahami unsur dan proses hitung.</li>
       <li>Buka <strong>Daftar Isi &amp; Progres</strong> untuk memilih topik tertentu atau memantau progres belajar.</li>
       <li>Pilih <strong>Latihan Soal (1–9)</strong> untuk berlatih mengerjakan soal, melihat pembahasan, dan cek rekap skor.</li>
       <li>Gunakan tombol suara untuk menyalakan/mematikan efek klik dan backsound (otomatis jeda saat aplikasi di latar belakang).</li>
+      <li><strong>Geser handle <code>›</code></strong> di tepi kiri ke kanan (atau ketuk) untuk membuka panel ini, lalu geser ke kiri/bawah untuk menutupnya.</li>
     </ol>
-    <button id="btn-guide-close" class="info-modal-close" type="button">Mengerti</button>
   </div>
-</div>
 
-<!-- Modal Profil Pengembang -->
-<div id="dev-modal-overlay" class="info-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title">
-  <div class="info-modal-card" style="text-align: center;">
-    <h2 id="dev-modal-title">Profil Pengembang</h2>
+  <!-- Isi Profil Pengembang -->
+  <div id="section-dev" class="drawer-section" style="text-align: center;">
     <p><strong>Anggota Kelompok:</strong></p>
     <ol style="text-align: left; display: inline-block; margin: 4px 0 10px;">
       <li>Mohamad Nur Romadoni (23204065)</li>
@@ -163,27 +239,102 @@
     </ol>
     <p><strong>Program Studi:</strong><br>Tadris Matematika</p>
     <p><strong>Aplikasi:</strong><br>OPERAL (Operasi Aljabar Kelas VII SMP)</p>
-    <button id="btn-dev-close" class="info-modal-close" type="button">Tutup</button>
   </div>
-</div>
+
+  <div class="drawer-hint">Geser ke kiri atau ke bawah pada panel untuk menutup</div>
+</aside>
 
 <script>
   (() => {
-    const setupModal = (openId, overlayId, closeId) => {
-      const openBtn = document.getElementById(openId);
-      const overlay = document.getElementById(overlayId);
-      const closeBtn = document.getElementById(closeId);
-      if (!openBtn || !overlay || !closeBtn) return;
+    const handle = document.getElementById('side-drawer-handle');
+    const backdrop = document.getElementById('info-drawer-backdrop');
+    const panel = document.getElementById('info-drawer-panel');
+    const closeBtn = document.getElementById('btn-drawer-close');
+    const tabGuide = document.getElementById('tab-guide');
+    const tabDev = document.getElementById('tab-dev');
+    const secGuide = document.getElementById('section-guide');
+    const secDev = document.getElementById('section-dev');
+    const titleEl = document.getElementById('drawer-active-title');
 
-      openBtn.addEventListener('click', () => overlay.classList.add('open'));
-      closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) overlay.classList.remove('open');
-      });
+    if (!handle || !backdrop || !panel || !closeBtn) return;
+
+    const setTab = (mode) => {
+      const isDev = mode === 'dev';
+      tabGuide.classList.toggle('active', !isDev);
+      tabDev.classList.toggle('active', isDev);
+      secGuide.classList.toggle('active', !isDev);
+      secDev.classList.toggle('active', isDev);
+      titleEl.textContent = isDev ? 'Profil Pengembang' : 'Petunjuk Penggunaan';
     };
 
-    setupModal('btn-guide-open', 'guide-modal-overlay', 'btn-guide-close');
-    setupModal('btn-dev-open', 'dev-modal-overlay', 'btn-dev-close');
+    const openDrawer = (mode) => {
+      if (mode) setTab(mode);
+      backdrop.classList.add('open');
+      panel.classList.add('open');
+    };
+
+    const closeDrawer = () => {
+      panel.classList.remove('open');
+      backdrop.classList.remove('open');
+    };
+
+    tabGuide.addEventListener('click', () => setTab('guide'));
+    tabDev.addEventListener('click', () => setTab('dev'));
+    closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    // Geser ke kanan pada handle (atau ketuk) untuk membuka drawer
+    let handleStartX = 0;
+    let handleMoved = false;
+    handle.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        handleStartX = e.touches[0].clientX;
+        handleMoved = false;
+      },
+      { passive: true }
+    );
+    handle.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        const dx = e.touches[0].clientX - handleStartX;
+        if (Math.abs(dx) > 10) handleMoved = true;
+        if (dx > 35) {
+          openDrawer();
+        }
+      },
+      { passive: true }
+    );
+    handle.addEventListener('click', () => {
+      if (!handleMoved) openDrawer();
+    });
+
+    // Geser ke kiri atau ke bawah pada panel untuk menutup drawer
+    let panelStartX = 0;
+    let panelStartY = 0;
+    panel.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        panelStartX = e.touches[0].clientX;
+        panelStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    panel.addEventListener(
+      'touchend',
+      (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - panelStartX;
+        const dy = e.changedTouches[0].clientY - panelStartY;
+        if (dx < -55 || dy > 70) {
+          closeDrawer();
+        }
+      },
+      { passive: true }
+    );
   })();
 </script>
   
