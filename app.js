@@ -76,10 +76,15 @@
 
   // ==================== BACKSOUND MP3 ====================
   let bgmAudio = null;
+  let bgmPlayPromise = null;
+  let bgmInitialized = false;
 
   function getBgmAudio() {
     if (!bgmAudio) {
       bgmAudio = document.getElementById('operal-backsound');
+      if (bgmAudio) {
+        bgmAudio.loop = true;
+      }
     }
     return bgmAudio;
   }
@@ -89,14 +94,31 @@
     if (!audio) return;
 
     if (!state.soundEnabled || document.hidden) {
-      audio.pause();
+      if (bgmPlayPromise) {
+        bgmPlayPromise
+          .then(() => {
+            if (!state.soundEnabled || document.hidden) {
+              audio.pause();
+            }
+          })
+          .catch(() => {});
+      } else {
+        audio.pause();
+      }
       return;
     }
 
     if (audio.paused) {
-      audio.play().catch(() => {
-        if (!fromUserGesture) return;
-      });
+      bgmPlayPromise = audio.play();
+      if (bgmPlayPromise && typeof bgmPlayPromise.catch === 'function') {
+        bgmPlayPromise
+          .catch(() => {
+            if (!fromUserGesture) return;
+          })
+          .finally(() => {
+            bgmPlayPromise = null;
+          });
+      }
     }
   }
 
@@ -108,6 +130,9 @@
   }
 
   function initBgmListeners() {
+    if (bgmInitialized) return;
+    bgmInitialized = true;
+
     const unlockOnce = () => {
       if (state.soundEnabled) {
         syncBgmPlayback(true);
@@ -115,14 +140,13 @@
     };
 
     document.addEventListener('pointerdown', unlockOnce, { once: true, passive: true });
+    document.addEventListener('touchstart', unlockOnce, { once: true, passive: true });
     document.addEventListener('keydown', unlockOnce, { once: true });
 
     document.addEventListener('visibilitychange', () => {
       syncBgmPlayback(false);
     });
   }
-
-  initBgmListeners();
 
   // ==================== STORAGE ====================
   function loadSavedProgress() {
@@ -1181,6 +1205,7 @@
 
   async function init() {
     loadSavedProgress();
+    initBgmListeners();
 
     document.getElementById('btn-home').addEventListener('click', () => {
       playSfx('click');
@@ -1192,7 +1217,7 @@
       navigate('toc');
     });
 
-      document.getElementById('btn-sound-top').addEventListener('click', () => {
+    document.getElementById('btn-sound-top').addEventListener('click', () => {
       setSoundEnabled(!state.soundEnabled);
       if (state.soundEnabled) playSfx('click');
       render();
