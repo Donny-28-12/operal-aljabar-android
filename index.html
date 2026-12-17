@@ -63,19 +63,12 @@
       const STORAGE_KEY = 'operal_bgm_muted';
       let isMuted = localStorage.getItem(STORAGE_KEY) === '1';
 
-      function syncIcon() {
-        const icon = btnSound.querySelector('.sound-icon');
-        if (icon) {
-          icon.textContent = isMuted ? '🔇' : '🔊';
-        }
-      }
-
       async function playBgm() {
         if (isMuted) return;
         try {
           await bgm.play();
         } catch (_) {
-          // Diblokir browser/WebView sebelum ada interaksi pengguna
+          // Diblokir browser/WebView sebelum interaksi pengguna
         }
       }
 
@@ -83,9 +76,7 @@
         bgm.pause();
       }
 
-      syncIcon();
-
-      // Mulai memutar backsound saat interaksi sentuh/klik pertama jika tidak di-mute
+      // Saat pertama kali menyentuh/menekan sesuatu di halaman, putar backsound jika tidak di-mute
       const onFirstInteract = () => {
         if (!isMuted && bgm.paused) {
           playBgm();
@@ -94,27 +85,16 @@
       document.addEventListener('pointerdown', onFirstInteract, { once: true, passive: true });
       document.addEventListener('keydown', onFirstInteract, { once: true });
 
-      // Ikut toggle saat #btn-sound-top ditekan
+      // Setiap klik tombol audio langsung membalik status mute backsound (ON <-> OFF)
       btnSound.addEventListener('click', () => {
-        setTimeout(() => {
-          const iconText = btnSound.querySelector('.sound-icon')?.textContent?.trim();
-          if (iconText === '🔇') {
-            isMuted = true;
-          } else if (iconText === '🔊') {
-            isMuted = false;
-          } else {
-            isMuted = !isMuted;
-          }
+        isMuted = !isMuted;
+        localStorage.setItem(STORAGE_KEY, isMuted ? '1' : '0');
 
-          localStorage.setItem(STORAGE_KEY, isMuted ? '1' : '0');
-          syncIcon();
-
-          if (isMuted) {
-            pauseBgm();
-          } else {
-            playBgm();
-          }
-        }, 0);
+        if (isMuted) {
+          pauseBgm();
+        } else {
+          playBgm();
+        }
       });
 
       // Jeda otomatis saat halaman/aplikasi tidak aktif
