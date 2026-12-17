@@ -74,6 +74,56 @@
     }
   }
 
+  // ==================== BACKSOUND MP3 ====================
+  let bgmAudio = null;
+
+  function getBgmAudio() {
+    if (!bgmAudio) {
+      bgmAudio = document.getElementById('operal-backsound');
+    }
+    return bgmAudio;
+  }
+
+  function syncBgmPlayback(fromUserGesture = false) {
+    const audio = getBgmAudio();
+    if (!audio) return;
+
+    if (!state.soundEnabled || document.hidden) {
+      audio.pause();
+      return;
+    }
+
+    if (audio.paused) {
+      audio.play().catch(() => {
+        if (!fromUserGesture) return;
+      });
+    }
+  }
+
+  function setSoundEnabled(enabled) {
+    state.soundEnabled = Boolean(enabled);
+    saveProgress();
+    updateTopbar();
+    syncBgmPlayback(true);
+  }
+
+  function initBgmListeners() {
+    const unlockOnce = () => {
+      if (state.soundEnabled) {
+        syncBgmPlayback(true);
+      }
+    };
+
+    document.addEventListener('pointerdown', unlockOnce, { once: true, passive: true });
+    document.addEventListener('keydown', unlockOnce, { once: true });
+
+    document.addEventListener('visibilitychange', () => {
+      syncBgmPlayback(false);
+    });
+  }
+
+  initBgmListeners();
+
   // ==================== STORAGE ====================
   function loadSavedProgress() {
     try {
@@ -918,8 +968,7 @@
 
     // Home actions
     root.querySelector('#btn-sound-home')?.addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      saveProgress();
+      setSoundEnabled(!state.soundEnabled);
       if (state.soundEnabled) playSfx('click');
       render();
     });
@@ -1143,9 +1192,8 @@
       navigate('toc');
     });
 
-    document.getElementById('btn-sound-top').addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      saveProgress();
+      document.getElementById('btn-sound-top').addEventListener('click', () => {
+      setSoundEnabled(!state.soundEnabled);
       if (state.soundEnabled) playSfx('click');
       render();
     });
