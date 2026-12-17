@@ -54,58 +54,5 @@
   <script src="./data/fallback-data.js"></script>
   <script src="./app.js"></script>
 
-  <script>
-    (() => {
-      const btnSound = document.getElementById('btn-sound-top');
-      const bgm = document.getElementById('operal-backsound');
-      if (!btnSound || !bgm) return;
-
-      const STORAGE_KEY = 'operal_bgm_muted';
-      let isMuted = localStorage.getItem(STORAGE_KEY) === '1';
-
-      async function playBgm() {
-        if (isMuted) return;
-        try {
-          await bgm.play();
-        } catch (_) {
-          // Diblokir browser/WebView sebelum interaksi pengguna
-        }
-      }
-
-      function pauseBgm() {
-        bgm.pause();
-      }
-
-      // Saat pertama kali menyentuh/menekan sesuatu di halaman, putar backsound jika tidak di-mute
-      const onFirstInteract = () => {
-        if (!isMuted && bgm.paused) {
-          playBgm();
-        }
-      };
-      document.addEventListener('pointerdown', onFirstInteract, { once: true, passive: true });
-      document.addEventListener('keydown', onFirstInteract, { once: true });
-
-      // Setiap klik tombol audio langsung membalik status mute backsound (ON <-> OFF)
-      btnSound.addEventListener('click', () => {
-        isMuted = !isMuted;
-        localStorage.setItem(STORAGE_KEY, isMuted ? '1' : '0');
-
-        if (isMuted) {
-          pauseBgm();
-        } else {
-          playBgm();
-        }
-      });
-
-      // Jeda otomatis saat halaman/aplikasi tidak aktif
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          pauseBgm();
-        } else if (!isMuted) {
-          playBgm();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
