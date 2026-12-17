@@ -54,6 +54,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Sync web files to Android assets/www
+        run: |
+          set -e
+          DEST="android/app/src/main/assets/www"
+          mkdir -p "$DEST"
+          rm -rf "$DEST/assets" "$DEST/data"
+          cp -f index.html app.js "$DEST/"
+          [ -f styles.css ] && cp -f styles.css "$DEST/" || true
+          [ -d assets ] && cp -r assets "$DEST/" || true
+          [ -d data ] && cp -r data "$DEST/" || true
+
       - name: Build Debug APK
         working-directory: android
         run: |
